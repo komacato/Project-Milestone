@@ -1,0 +1,74 @@
+/* RESET */
+body {
+  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* HEADER */
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+header h5 {
+  font-weight: 600;
+}
+
+/* CONTAINER SPACING */
+.container {
+  max-width: 900px;
+}
+
+/* CARD STYLE */
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+/* BUTTON */
+.btn {
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* INPUT */
+input, select {
+  border-radius: 8px !important;
+  padding: 8px;
+}
+
+/* LIST */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #fff;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* TITLE */
+h2, h3 {
+  font-weight: 600;
+}
+
+/* SMALL TEXT */
+.text-muted {
+  font-size: 13px;
+}
+
+/* SPACING FIX */
+.mt-4 {
+  margin-top: 30px !important;
+}
+
+/* BUTTON HOVER */
+.btn:hover {
+  opacity: 0.9;
+}

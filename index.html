@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komara Finance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="index.css" rel="stylesheet">
+</head>
+<body>
+    <header class="d-flex justify-content-between align-items-center p-3 border-bottom">
+        <img src="Desain tanpa judul.png" width="50" height="50">
+        <h5 class="m-0">Komara Finance Service</h5>
+        <div>
+            <button class="btn btn-outline-primary btn-sm" onclick="showFAQ()">FAQ</button>
+        </div>
+    </header>
+    
+
+    <div id="faqSection" style="display:none" class="p-3 border mt-3">
+        <h5>FAQ</h5>
+
+        <p><b>What is this app?</b><br>
+            This app helps you track income and expenses.</p>
+
+        <p><b>Is my data saved?</b><br>
+            Yes, it is stored in your browser.</p>
+    </div>
+
+    <!-- Dashboard -->
+    <p>Welcome to Komara Finance Service! This service helps you manage your finances by tracking your income and expenses.</p>
+    <p>To get started, please sign up for an account or log in if you already have one.</p>
+
+    <!-- Login Page -->
+    <div class="left">
+        <h2>Login</h2>
+        <input id="logUser" type="text" placeholder="Username"><br>
+        <input id="logPass" type="password" placeholder="Password"><br>
+        <button onclick="login()">Login</button><br>
+    </div>
+    
+    <hr>
+
+    <!-- Register Page -->
+     <div class="right">
+        <h2>Register</h2>
+        <input id="regUser" type="text" placeholder="Username"><br>
+        <input id="email" type="text" placeholder="Email"><br>
+        <input id="regPass" type="password" placeholder="Password"><br>
+        <button onclick="register()">Register</button><br>
+     </div>
+
+
+    <script>
+        if(localStorage.getItem("login")){
+            window.location.href = "app.html";
+        }
+
+        // FAQ 
+        function showFAQ(){
+            let faq = document.getElementById("faqSection");
+
+            if(faq.style.display === "none"){
+                faq.style.display = "block";
+            }   else {
+                faq.style.display = "none";
+            }
+        }
+
+        function login() {
+            let user = document.getElementById("logUser").value;
+            let pass = document.getElementById("logPass").value;
+
+            if (user && pass) {
+                localStorage.setItem("login", user);
+                window.location.href = "app.html";
+            } else {
+                alert ("Fill ut First!")
+                }
+        }
+
+        function register() {
+            let user = document.getElementById("regUser").value;
+            let pass = document.getElementById("regPass").value;
+            let email = document.getElementById("email").value;
+
+            if (user && pass && email) {
+                localStorage.setItem("login", user);
+                window.location.href = "app.html";
+                alert ("Registration Complete!")
+            } else {
+                alert ("Fill it First!")
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+
+
+</html>

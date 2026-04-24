@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komara Finance Service</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <navbar class="d-flex justify-content-between align-items-center p-3 border-bottom">
+        <img src="Desain tanpa judul.png" width="50" height="50">
+        <h2>Komara Finance Service</h2>
+        <ul>
+            <li><button onclick="show('dashboard')">Dashboard</button></li>
+            <li><button onclick="show('add')">Add</button></li>
+            <li><button onclick="show('list')">List</button></li>
+            <li><button onclick="show('category')">Category</button></li>
+            <li><button onclick="show('contactUs')">Contact Us</button></li>
+            <li><button onclick="show('aboutUs')">About Us</button></li>
+            <li><button onclick="show('calculatorBudget')">Calculator Budget</button></li>
+            <li><button onclick="resetData()">Reset Data</button></li>
+            <li><button onclick="logout()">Logout</button></li>
+        </ul>
+    </navbar>
+
+    <!-- DASHBOARD  -->
+    <h1>Welcome, <span id="username"></span></h1>
+
+    <div id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Saldo: Rp <span id="saldo">0</span></p>
+        <p>Total Income: Rp <span id="income">0</span></p>
+        <p>Expense: Rp <span id="expense">0</span></p>
+    </div>
+
+    <!-- ADD  -->
+     <div id="add" style="display: none;">
+        <h2>Add Transaction</h2>
+        <input id="desc" placeholder="Description"><br>
+        <input id="amount" type="number" placeholder="Total"><br>
+
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select><br>
+
+        <button onclick="addData()">Add</button>
+     </div>
+
+     <!-- LIST  -->
+      <div id="list" style="display: none;">
+        <h2>List Transaction</h2>
+        <ul id="dataList"></ul>
+      </div>
+
+    <!-- CATEGORY  -->
+     <div id="category" style="display: none;">
+        <h2>Category</h2>
+        <input id="catInput" placeholder="Category Input">
+        <button onclick="addCat()">Input</button>
+
+        <ul id="catList"></ul>
+    </div>
+
+    <!-- CONTACT US  -->
+    <div id="contactUs" style="display: none;">
+       <h2>Personal Information</h2>
+       <p>Name : R Tio Genta Komara</p>
+       <p>Address : Bandung, West Java</p>
+       <p>Email : radentio74@gmail.com</p>
+    </div>
+
+    <!-- ABOUT US  -->
+    <div id="aboutUs" style="display: none;">
+        <h2>About Us</h2>
+        <p>Komara Finance Service is digital online service, to help other people manage their money more easier</p>
+        
+        <h3>contact</h3>
+        <p>email : radentio74@gmail.com</p>
+    </div>
+    
+    <!-- CALCULATOR BUDGET  -->
+    <div id="calculatorBudget" style="display: none;">
+        <h2>Calculator Budget</h2>
+        <input id="budget" placeholder="Budget">
+        <input id="expenseCal" placeholder="Expense">
+        <button onclick="hitung()">Hitung</button>
+        <p id="result"></p>
+    </div>
+    <!-- SCRIPT -->
+    <script>
+        // NAVBAR  
+        if (!localStorage.getItem("login")) {
+            window.location.href = "index.html";
+        }
+
+        window.onload = function(){
+            let user = localStorage.getItem("login") || "user";
+            document.getElementById("username").innerHTML = user;
+        }
+
+        function show(menu) {
+            let menus = ["dashboard", "add", "list", "category", "contactUs", "aboutUs", "calculatorBudget"];
+
+            menus.forEach(id => {
+                document.getElementById(id).style.display = "none";
+            });
+
+            document.getElementById(menu).style.display = "block";
+        }
+
+        let categories = JSON.parse(localStorage.getItem("cat")) || [ "Makan", "Transport", "Gaji"];
+
+        function addCat(){
+            let c = document.getElementById("catInput").value;
+            categories.push(c);
+            localStorage.setItem("cat", JSON.stringify(categories));
+            renderCat();
+        }
+
+        function renderCat(){
+            let list = document.getElementById("catList");
+            list.innerHTML = "";
+
+            categories.forEach((c, i) => {
+                list.innerHTML += `
+                <li>
+                    ${c}
+                    <button onclick="deleteCat(${i})">X</button>
+                </li>
+                `;
+            });
+        }
+
+        function deleteCat(index){
+            categories.splice(index, 1); // hapus 1 item
+            localStorage.setItem("cat", JSON.stringify(categories));
+            renderCat();
+        }
+
+        renderCat();
+
+        function logout() {
+            localStorage.removeItem("login");
+            window.location.href = "/";
+        }
+
+        // ADD DATA LIST
+        let data = JSON.parse(localStorage.getItem("data")) || [];
+        function addData(){
+            let desc = document.getElementById("desc").value;
+            let amount = parseInt(document.getElementById("amount").value);
+            let type = document.getElementById("type").value;
+
+            if(!desc || !amount){
+                alert("Fill It First!");
+                return;
+            }
+
+            data.push({desc, amount, type});
+            localStorage.setItem("data", JSON.stringify(data));
+
+            renderData();
+        }
+
+        function renderData(){
+            let list = document.getElementById("dataList");
+            list.innerHTML = "" ;
+
+            let total = 0;
+            let income = 0;
+            let expense = 0;
+
+            data.forEach((d, i) => {
+                list.innerHTML += `
+                <li>
+                ${d.desc} - Rp${d.amount} (${d.type})
+                </li>
+            `;
+
+            if(d.type === "income"){
+                total += d.amount;
+                income += d.amount;
+            } else {
+                total -= d.amount;
+                expense += d.amount;
+            }
+        });
+
+        document.getElementById("saldo").innerHTML = total;
+        document.getElementById("income").innerHTML = income;
+        document.getElementById("expense").innerHTML = expense;
+        }
+        renderData();
+    
+    // RESET DATA 
+    function resetData(){
+        if(confirm("Are you sure to reset data?")){
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    // CALCULATOR
+    function hitung(){
+        let budget = parseInt(document.getElementById("budget").value);
+        let expense = parseInt(document.getElementById("expenseCal").value);
+
+        if(!budget || !expense){
+            alert("Fill it First!");
+            return;
+        }
+
+        let sisa = budget - expense;
+
+        document.getElementById("result").innerHTML = "Remaining: RP " + sisa;
+    }
+
+
+    show("dashboard");
+        
+    </script>
+
+</body>
+
+</html>
